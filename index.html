@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>For Priyanka ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: radial-gradient(circle at top, #1a0026, #000000);
+            overflow: hidden;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            animation: moveStars 80s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes moveStars {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 10000px 5000px;
+            }
+        }
+
+        .content {
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 20px;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 75px;
+            color: #ff4da6;
+            text-shadow: 0 0 25px #ff4da6;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 22px;
+            max-width: 750px;
+            margin: 20px auto;
+            line-height: 1.8;
+            min-height: 120px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            font-weight: 300;
+        }
+
+        button {
+            padding: 15px 45px;
+            font-size: 20px;
+            border: none;
+            border-radius: 40px;
+            margin: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .yes {
+            background: #ff4da6;
+            color: white;
+            box-shadow: 0 0 20px #ff4da6;
+        }
+
+        .yes:hover {
+            transform: scale(1.1);
+        }
+
+        .no {
+            background: white;
+            color: #ff4da6;
+            position: absolute;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <div class="content">
+        <h1>Priyanka ❤️</h1>
+
+        <p id="message"></p>
+
+        <h2>Jemi has something important to ask you...</h2>
+
+        <button class="yes" onclick="finalMessage()">YES 💖</button>
+        <button class="no" onmouseover="moveButton(this)">NO 🙈</button>
+    </div>
+
+    <script>
+        const text = "Priyanka, before you came into my life, everything felt ordinary. But the day I met you, something changed inside me. Your smile feels like home, your voice feels like peace, and your presence feels like magic. I don’t just want moments with you… I want forever with you. Will you be mine?";
+
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("message").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+
+        function finalMessage() {
+            document.body.innerHTML = `
+        <div style="margin-top:200px; text-align:center; animation: fadeIn 2s;">
+            <h1 style="font-family:'Great Vibes'; font-size:90px; color:#ff4da6; text-shadow:0 0 30px #ff4da6;">
+                She Said YES ❤️
+            </h1>
+            <p style="font-size:28px; margin-top:20px;">
+                This is the beginning of our forever, Priyanka 💍
+            </p>
+            <p style="font-size:20px; margin-top:10px;">
+                — Yours Always, Jemi
+            </p>
+        </div>
+    `;
+        }
+
+        function moveButton(btn) {
+            const padding = 80;
+
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        typeWriter();
+    </script>
+
+</body>
+
+</html>
